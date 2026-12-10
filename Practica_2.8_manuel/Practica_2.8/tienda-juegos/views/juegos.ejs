@@ -1,0 +1,28 @@
+<%- include('partials/cabecera') %>
+  <div class="container">
+    <h1><%= titulo %></h1>
+    <% if (arrayJuegos.length === 0) { %>
+      <p>No hay juegos en el catálogo.</p>
+    <% } else { %>
+      <p>Total: <%= arrayJuegos.length %> juegos</p>
+      <table class="table">
+        <thead class="table-dark">
+          <tr><th>Título</th><th>Plataforma</th><th>Precio</th></tr>
+        </thead>
+        <tbody>
+          <% arrayJuegos.forEach(juego => { %>
+            <tr>
+              <td><%= juego.titulo %></td>
+              <td><%= juego.plataforma %></td>
+              <td><%= juego.precio %> €</td>
+              <td><a href="/juegos/<%= juego.id %>" class="btn btn-warning">ver</a></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+
+      <a href="/juegos/crear" class="btn btn-success">Nuevo juego</a>
+
+    <% } %>
+  </div>
+<%- include('partials/pie') %>

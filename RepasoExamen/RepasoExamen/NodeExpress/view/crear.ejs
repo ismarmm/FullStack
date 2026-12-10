@@ -1,0 +1,30 @@
+<%- include("partials/cabecera") %>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-danger" role="alert">
+        <%= error %>
+        </div>
+    <% } %>
+
+    <form action="/peliculas" method="POST">
+      <div class="mb-3">
+        <label for="texto" class="form-label">Título</label>
+        <input type="text" class="form-control" id="texto" name="texto" <% if (typeof datos !== 'undefined' && datos) { %> value=<%= datos.texto %> <% } %>>
+      </div>
+      <div class="mb-3">
+        <label for="director" class="form-label">Director</label>
+        <input type="text" class="form-control" id="director" name="director" <% if (typeof datos !== 'undefined' && datos) { %> value=<%= datos.director %> <% } %>>
+      </div>
+      <div class="mb-3">
+        <label for="anio" class="form-label">Año</label>
+        <input type="number" class="form-control" id="anio" name="anio" <% if (typeof datos !== 'undefined' && datos) { %> value=<%= datos.anio %> <% } %>>
+      </div>
+      <div class="mb-3">
+        <label for="duracion" class="form-label">Duracion</label>
+        <input type="number" class="form-control" id="duracion" name="duracion" <% if (typeof datos !== 'undefined' && datos) { %> value=<%= datos.duracion %> <% } %>>
+      </div>
+      <button type="submit" class="btn btn-primary">Añadir pelicula</button>
+    </form>
+
+<%- include("partials/pie") %>
+

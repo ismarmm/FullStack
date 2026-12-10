@@ -1,0 +1,28 @@
+<%- include("partials/cabecera") %>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Titulo</th>
+                <th>Director</th>
+                <th>Año</th>
+                <th>Duracion</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% peliculasArray.forEach(pelicula => { %>
+
+                <tr>
+                    <td><%= pelicula.texto%></td>
+                    <td><%= pelicula.director%></td>
+                    <td><%= pelicula.anio%></td>
+                    <td><%= pelicula.duracion%></td>
+                </tr>
+
+                <%})%>
+        </tbody>
+    </table>
+
+<%- include("partials/pie") %>
+

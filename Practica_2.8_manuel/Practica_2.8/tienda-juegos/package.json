@@ -1,0 +1,15 @@
+{
+  "name": "tienda-juegos",
+  "version": "1.0.0",
+  "description": "GameZone - Práctica U2.7 (MongoDB Atlas y variables de entorno)",
+  "main": "app.js",
+  "scripts": {
+    "dev": "node --watch app.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.0.0",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.0"
+  }
+}
