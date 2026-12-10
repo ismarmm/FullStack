@@ -1,4 +1,4 @@
-const mongoose = require('mongoose')
+const mongoose = require("mongoose")
 
 const juegoSchema = new mongoose.Schema({
   titulo: { type: String, required: true },
@@ -6,6 +6,6 @@ const juegoSchema = new mongoose.Schema({
   precio: { type: Number, required: true, min: 0 }
 })
 
-const Juego = mongoose.model('Juego', juegoSchema, 'juegos')
+const Juego = mongoose.model("Juego", juegoSchema, "juegos")
 
 module.exports = Juego

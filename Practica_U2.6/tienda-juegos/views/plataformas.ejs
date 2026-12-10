@@ -1,21 +1,23 @@
 <%- include('partials/cabecera') %>
-<h1><%= titulo %></h1>
-<% if (arrayPlataformas.length === 0) { %>
-  <p>No hay plataformas en el catalogo</p>
-<% } else { %>
-  <table class="table">
-    <thead class="table-dark">
-      <tr><th>Nombre</th><th>Fabricante</th><th>Año</th></tr>
-    </thead>
-    <tbody>
-      <% arrayPlataformas.forEach(function (plataforma) { %>
-        <tr>
-          <td><%= plataforma.nombre %></td>
-          <td><%= plataforma.fabricante %></td>
-          <td><%= plataforma.anio %></td>
-        </tr>
-      <% }) %>
-    </tbody>
-  </table>
-<% } %>
+  <div class="container">
+    <h1><%= titulo %></h1>
+    <% if (arrayPlataformas.length === 0) { %>
+      <p>No hay plataformas en el catalogo</p>
+    <% } else { %>
+      <table class="table">
+        <thead class="table-dark">
+          <tr><th>Nombre</th><th>Fabricante</th><th>Año</th></tr>
+        </thead>
+        <tbody>
+          <% arrayPlataformas.forEach(plataforma => { %>
+            <tr>
+              <td><%= plataforma.nombre %></td>
+              <td><%= plataforma.fabricante %></td>
+              <td><%= plataforma.anio %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
 <%- include('partials/pie') %>
