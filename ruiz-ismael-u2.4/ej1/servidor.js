@@ -28,6 +28,4 @@ const servidor = http.createServer((req, res) => {
         res.end(`<h1>Error 404: la ruta no existe</h1><a href="/">Volver</a>`)
     }
 })
-servidor.listen(3000, () => {
-    console.log("Servidor en http://localhost:3000")
-})
+servidor.listen(3000)

@@ -23,53 +23,57 @@
       <hr>
 
       <button id="btnEliminar" class="btn btn-danger" data-id="<%= juego.id %>">Eliminar</button>
+    <% } %>
+    <a href="/juegos" class="btn btn-secondary">Volver</a>
+  </div>
 
-      <script>
-        const btnEliminar = document.getElementById("btnEliminar")
-        btnEliminar.onclick = async () => {
-          if (!confirm("¿Seguro que quieres eliminar este juego?")) {
+  <script>
+
+    const btnEliminar = document.getElementById("btnEliminar")
+    btnEliminar.onclick = async () => {
+        if (!confirm("¿Seguro que quieres eliminar este juego?")) {
             return
-          }
+        }
 
-          try {
-            const respuesta = await fetch(`/juegos/${btnEliminar.dataset.id}`, { method: "DELETE" })
+        try {
+            const respuesta = await fetch(`/juegos/${btnEliminar.dataset.id}`, {method: "DELETE"})
             const datos = await respuesta.json()
             if (datos.estado) {
-              window.location.href = "/juegos"
+                window.location.href = "/juegos"
             }
 
             else {
-              alert(datos.mensaje)
+                alert(datos.mensaje)
+
             }
 
-          } catch (error) {
+        } catch (error) {
             alert("No se pudo eliminar")
-          }
         }
 
-        const formulario = document.getElementById("editar")
-        formulario.addEventListener("submit", async (e) => {
-          e.preventDefault()
-          const datos = Object.fromEntries(new FormData(formulario))
-          try {
+    }
+
+    const formulario = document.getElementById("editar")
+    formulario.addEventListener("submit", async (e) => {
+        e.preventDefault()
+        const datos = Object.fromEntries(new FormData(formulario))
+        try {
             const respuesta = await fetch(`/juegos/${formulario.dataset.id}`, {
-              method: "PUT",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(datos)
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(datos)
             })
             const resultado = await respuesta.json()
 
             if (resultado.estado) {
-              window.location.href = "/juegos"
+                window.location.href = '/juegos'
             } else {
-              alert(resultado.mensaje)
+                alert(resultado.mensaje)
             }
-          } catch (error) {
-            alert("No se pudo editar")
-          }
-        })
-      </script>
-    <% } %>
-    <a href="/juegos" class="btn btn-secondary">Volver</a>
-  </div>
+        } catch (error) {
+            alert('No se pudo editar')
+        }
+    })
+
+  </script>
 <%- include('partials/pie') %>

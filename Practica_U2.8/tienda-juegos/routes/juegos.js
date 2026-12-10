@@ -13,7 +13,7 @@ router.get("/baratos", async (req, res) => {
 })
 
 router.get("/crear", (req, res) => {
-  res.render("crear", { titulo: "Nuevo juego" })
+  res.render("crear", {titulo: "Nuevo juego"})
 })
 
 router.post("/", async (req, res) => {
@@ -24,7 +24,7 @@ router.post("/", async (req, res) => {
     res.redirect("/juegos")
 
   } catch (error) {
-    res.render("crear", { titulo: "Nuevo juego", datos, error: "Revisa los datos: titulo, plataforma y precio (0 o mas) son obligatorios" })
+    res.render("crear", {titulo: "Nuevo juego", datos, error: "Revisa los datos: titulo, plataforma y precio (0 o mas) son obligatorios"})
   }
 })
 
@@ -33,12 +33,11 @@ router.get("/:id", async (req, res) => {
   try {
     const juego = await Juego.findById(req.params.id)
     if (!juego) {
-      return res.render("detalle", { titulo: "Detalle", error: "Juego no encontrado" })
+      return res.render("detalle", {titulo: "Detalle", datos, error: "Juego no encontrado"})
     }
-    res.render("detalle", { titulo: juego.titulo, juego })
-
+    res.render("detalle", {titulo: juego.titulo, juego})
   } catch (error) {
-    res.render("detalle", { titulo: "Detalle", error: "Juego no encontrado" })
+    res.render("detalle", {titulo: "Detalle", error: "Juego no encontrado"})
   }
 })
 
@@ -46,27 +45,28 @@ router.delete("/:id", async (req, res) => {
   try {
     const juego = await Juego.findByIdAndDelete(req.params.id)
     if (!juego) {
-      return res.json({ estado: false, mensaje: "El juego no existe" })
+      return res.json({estado: false, mensaje: "No se pudo eliminar"})
     }
 
-    res.json({ estado: true, mensaje: "Juego eliminado" })
+    res.json({estado: true, mensaje: "Juego eliminado"})
 
   } catch (error) {
-    res.json({ estado: false, mensaje: "No se pudo eliminar" })
+    res.json({estado: false, mensaje: "No se pudo eliminar"})
   }
 })
 
 router.put("/:id", async (req, res) => {
   try {
-    const juego = await Juego.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true })
+    const juego = await Juego.findByIdAndUpdate(req.params.id, req.body, {new: true, runValidators: true})
+
     if (!juego) {
-      return res.json({ estado: false, mensaje: "El juego no existe" })
+      return res.json({estado: false, mensaje: "No se pudo editar: revisa los datos"})
     }
 
-    res.json({ estado: true, mensaje: "Juego editado" })
+    res.json({estado: true, mensaje: "Juego editado"})
 
   } catch (error) {
-    res.json({ estado: false, mensaje: "No se pudo editar: revisa los datos" })
+    res.json({estado: false, mensaje: "No se pudo editar: revisa los datos"})
   }
 })
 

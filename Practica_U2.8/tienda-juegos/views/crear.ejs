@@ -11,17 +11,17 @@
     <form action="/juegos" method="POST">
       <div class="mb-3">
         <label for="titulo" class="form-label">Titulo</label>
-        <input type="text" class="form-control" id="titulo" name="titulo" <% if (typeof datos !== 'undefined' && datos) { %> value="<%= datos.titulo %>" <% } %>>
+        <input type="text" class="form-control" id="titulo" name="titulo" <% if (typeof datos !== 'undefined' && datos) { %> value=<%= datos.titulo %> <% } %>>
       </div>
 
       <div class="mb-3">
         <label for="plataforma" class="form-label">Plataforma</label>
-        <input type="text" class="form-control" id="plataforma" name="plataforma" <% if (typeof datos !== 'undefined' && datos) { %> value="<%= datos.plataforma %>" <% } %>>
+        <input type="text" class="form-control" id="plataforma" name="plataforma" <% if (typeof datos !== 'undefined' && datos) { %> value=<%= datos.plataforma %> <% } %>>
       </div>
 
       <div class="mb-3">
         <label for="precio" class="form-label">Precio</label>
-        <input type="number" class="form-control" id="precio" name="precio" step="0.01" <% if (typeof datos !== 'undefined' && datos) { %> value="<%= datos.precio %>" <% } %>>
+        <input type="number" class="form-control" id="precio" name="precio" step="0.01" <% if (typeof datos !== 'undefined' && datos) { %> value=<%= datos.precio %> <% } %>>
       </div>
 
       <button type="submit" class="btn btn-success">Añadir juego</button>
