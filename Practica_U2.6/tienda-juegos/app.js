@@ -10,10 +10,10 @@ app.use('/', require('./routes/web'))
 app.use('/juegos', require('./routes/juegos'))
 app.use('/plataformas', require('./routes/plataformas'))
 
-app.use((req, res) => {
-  res.status(404).render('404', { titulo: 'Página no encontrada' })
+app.use(function (req, res) {
+  res.status(404).render('404', { titulo: 'Pagina no encontrada' })
 })
 
-app.listen(PORT, () => {
+app.listen(PORT, function () {
   console.log(`Servidor en http://localhost:${PORT}`)
 })

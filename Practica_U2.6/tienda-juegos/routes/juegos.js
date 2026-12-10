@@ -9,12 +9,12 @@ const arrayJuegos = [
   { id: 'j05', titulo: 'Zelda: Tears of the Kingdom', plataforma: 'Switch', precio: 59.99 }
 ]
 
-router.get('/', (req, res) => {
+router.get('/', function (req, res) {
   res.render('juegos', { titulo: 'Juegos', arrayJuegos })
 })
 
-router.get('/baratos', (req, res) => {
-  const juegosBaratos = arrayJuegos.filter(juego => juego.precio < 30)
+router.get('/baratos', function (req, res) {
+  const juegosBaratos = arrayJuegos.filter(function (juego) { return juego.precio < 30 })
   res.render('juegos', { titulo: 'Juegos de menos de 30 €', arrayJuegos: juegosBaratos })
 })
 

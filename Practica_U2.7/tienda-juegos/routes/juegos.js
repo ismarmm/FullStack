@@ -2,12 +2,12 @@ const express = require('express')
 const router = express.Router()
 const Juego = require('../models/juego')
 
-router.get('/', async (req, res) => {
+router.get('/', async function (req, res) {
   const arrayJuegos = await Juego.find().sort({ titulo: 1 })
   res.render('juegos', { titulo: 'Juegos', arrayJuegos })
 })
 
-router.get('/baratos', async (req, res) => {
+router.get('/baratos', async function (req, res) {
   const arrayJuegos = await Juego.find({ precio: { $lt: 30 } }).sort({ precio: 1 })
   res.render('juegos', { titulo: 'Juegos de menos de 30 €', arrayJuegos })
 })

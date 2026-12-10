@@ -8,7 +8,7 @@ const arrayPlataformas = [
   { id: 'p04', nombre: 'Steam Deck', fabricante: 'Valve', anio: 2022 }
 ]
 
-router.get('/', (req, res) => {
+router.get('/', function (req, res) {
   res.render('plataformas', { titulo: 'Plataformas', arrayPlataformas })
 })
 

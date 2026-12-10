@@ -1,11 +1,11 @@
 const express = require('express')
 const router = express.Router()
 
-router.get('/', (req, res) => {
+router.get('/', function (req, res) {
   res.render('index', { titulo: 'Inicio' })
 })
 
-router.get('/contacto', (req, res) => {
+router.get('/contacto', function (req, res) {
   res.render('contacto', { titulo: 'Contacto' })
 })
 

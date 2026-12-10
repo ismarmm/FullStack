@@ -1,15 +1,15 @@
 <%- include('partials/cabecera') %>
 <h1><%= titulo %></h1>
 <% if (arrayJuegos.length === 0) { %>
-  <p>No hay juegos en el catálogo.</p>
+  <p>No hay juegos en el catalogo.</p>
 <% } else { %>
   <p>Total: <%= arrayJuegos.length %> juegos</p>
   <table class="table">
     <thead class="table-dark">
-      <tr><th>Título</th><th>Plataforma</th><th>Precio</th></tr>
+      <tr><th>Titulo</th><th>Plataforma</th><th>Precio</th></tr>
     </thead>
     <tbody>
-      <% arrayJuegos.forEach(juego => { %>
+      <% arrayJuegos.forEach(function (juego) { %>
         <tr>
           <td><%= juego.titulo %></td>
           <td><%= juego.plataforma %></td>
