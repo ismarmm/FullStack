@@ -1,0 +1,90 @@
+@url = http://localhost:3000/api/juegos
+
+### 1. Todos los juegos
+# @name todos
+GET {{url}}
+
+### 2. Solo Switch
+GET {{url}}?plataforma=Switch
+
+### 3. Precio maximo 30
+GET {{url}}?max=30
+
+### 4. PC y maximo 20
+GET {{url}}?plataforma=PC&max=20
+
+### 5. max no es un numero (400)
+GET {{url}}?max=abc
+
+### 6. Un juego por su id
+GET {{url}}/{{todos.response.body.$[0]._id}}
+
+### 7. Id que no existe (404)
+GET {{url}}/6650a1f2c3b4d5e6f7a8b9ff
+
+### 8. Id no valido (400)
+GET {{url}}/abc
+
+### 9. Crear Celeste (201)
+# @name nuevo
+POST {{url}}
+Content-Type: application/json
+
+{
+  "titulo": "Celeste",
+  "plataforma": "PC",
+  "precio": 19.99
+}
+
+### 10. Crear Celeste otra vez (400 titulo repetido)
+POST {{url}}
+Content-Type: application/json
+
+{
+  "titulo": "Celeste",
+  "plataforma": "PC",
+  "precio": 19.99
+}
+
+### 11. Crear Tetris con precio -5 (400)
+POST {{url}}
+Content-Type: application/json
+
+{
+  "titulo": "Tetris",
+  "plataforma": "PC",
+  "precio": -5
+}
+
+### 12. PUT de Celeste con precio 9.99 (200)
+PUT {{url}}/{{nuevo.response.body._id}}
+Content-Type: application/json
+
+{
+  "precio": 9.99
+}
+
+### 13. PUT de Celeste con precio -1 (400)
+PUT {{url}}/{{nuevo.response.body._id}}
+Content-Type: application/json
+
+{
+  "precio": -1
+}
+
+### 14. PUT de Celeste con titulo Minecraft (400 titulo repetido)
+PUT {{url}}/{{nuevo.response.body._id}}
+Content-Type: application/json
+
+{
+  "titulo": "Minecraft"
+}
+
+### 15. DELETE de Celeste (204)
+DELETE {{url}}/{{nuevo.response.body._id}}
+
+### 16. DELETE de Celeste otra vez (404)
+DELETE {{url}}/{{nuevo.response.body._id}}
+
+### 17. Otra vez los 6 juegos
+GET {{url}}
